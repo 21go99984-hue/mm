@@ -582,8 +582,7 @@ function startEdit(slot,id,pw,text){
 function entry(x,isReply){
   const box=el(isReply?'div':'article',isReply?'gr':'ge'),head=el('div','gh');
   head.append(el('b','',x.name));
-  if(x.is_owner)head.append(el('small','own',''));
-  head.append(el('small','',' (수정됨)':'')));
+  if(x.edited_at)head.append(el('small','','(수정됨)'));
   const tx=el('p','gtx'+(x.locked?' lk':''),x.locked?'밀어를 속닥이는 중...':x.body);
   tx.dataset.id=x.id;
   const acts=el('div','gacts'),slot=el('div','gslot'),admin=gbAdmin!==null;
