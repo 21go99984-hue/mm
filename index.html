@@ -286,6 +286,26 @@ html.gb-on .deco{opacity:.28}.deco{transition:background .5s,opacity .5s}
              linear-gradient(to bottom,transparent,#000 24%,#000 76%,transparent);
   -webkit-mask-composite:source-in;mask-composite:intersect}
   .gcount{background:none;text-shadow:0 0 6px var(--bg),0 0 12px var(--bg)}
+  /* 접힌 아이팟 버튼: 글자 대신 음표 아이콘 */
+.ipod.mini .mn{position:relative;font-size:0;color:transparent;line-height:0}
+.ipod.mini .mn::after{
+  content:"";position:absolute;inset:0;background:#2a2a2a;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='6.5' cy='18' r='3'/%3E%3Ccircle cx='17.5' cy='16' r='3'/%3E%3Crect x='8.6' y='5' width='2' height='13'/%3E%3Crect x='18.6' y='2.6' width='2' height='13.4'/%3E%3Cpath d='M8.6 5.2 20.6 2.6V6L8.6 8.6z'/%3E%3C/svg%3E") center/48% no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='6.5' cy='18' r='3'/%3E%3Ccircle cx='17.5' cy='16' r='3'/%3E%3Crect x='8.6' y='5' width='2' height='13'/%3E%3Crect x='18.6' y='2.6' width='2' height='13.4'/%3E%3Cpath d='M8.6 5.2 20.6 2.6V6L8.6 8.6z'/%3E%3C/svg%3E") center/48% no-repeat}
+.ipod.mini.on .mn{animation:none}
+  /* 소개글: 가장자리가 풀리는 블러 판 */
+.info>.ib{
+  position:relative;isolation:isolate;
+  margin:0 -22px;padding:26px 22px 24px}
+.info>.ib::before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:color-mix(in srgb,var(--bg) 78%,transparent);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  -webkit-mask-image:linear-gradient(to right,transparent,#000 20px,#000 calc(100% - 20px),transparent),
+                     linear-gradient(to bottom,transparent,#000 20px,#000 calc(100% - 20px),transparent);
+  mask-image:linear-gradient(to right,transparent,#000 20px,#000 calc(100% - 20px),transparent),
+             linear-gradient(to bottom,transparent,#000 20px,#000 calc(100% - 20px),transparent);
+  -webkit-mask-composite:source-in;mask-composite:intersect}
 </style>
 </head>
 <body>
