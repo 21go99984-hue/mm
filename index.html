@@ -263,10 +263,10 @@ a.lr{text-decoration:underline;text-underline-offset:3px;text-decoration-thickne
 /* editable labels: Latin letters use the script font; Hangul falls back to Noto Sans KR */
 const INI={a:'A',b:'B'};
 /* ✎ hidden intro: shown when the cross is tapped */
-const ME={title:'spirituality',notes:['나이 · 성별','주의 사항','취향 · 커플링']};
+const ME={title:'brokenglasses',notes:['adult female','somebody oc x seong yuno, pair name 영성', 'triggers 사망·유혈·스톡홀름 증후군·폭력 및 살인 동조·포르노그래피 등 비윤리적 소재','only cbc']};
 /* ✎ gallery: put image files next to index.html, e.g. {src:'img/01.jpg',cap:'제목'} (empty = placeholders) */
 /* ✎ links shown when the cross is tapped (t=title, u=URL, m=note) */
-const LINKS=[{t:'제목',u:'',m:'메모'},{t:'제목',u:'',m:''},{t:'제목',u:'',m:''}];
+const LINKS=[{t:'kakaotalk',u:'https://open.kakao.com/me/brokenglasses',m:''},{t:'tistory',u:'https://spirltuality.tistory.com',m:''},{t:'compend',u:'https://compend.org/u/brokenglasses',m:''}];
 const GAL=[];
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),1300)}
