@@ -257,6 +257,15 @@ html.gb-on .deco{opacity:.28}.deco{transition:background .5s,opacity .5s}
 .gend{background:color-mix(in srgb,var(--bg) 82%,transparent)}
 @media (max-width:360px){.hd{padding-left:12px;padding-right:12px}.hd a{margin-left:8px}}
 @media (prefers-reduced-motion:reduce){main,#gbk,html.gb-on main,html.gb-on #gbk{transition:none}}
+  /* 방명록: 아트는 살리고 글자는 선명하게 */
+.gform,.ge,.ge:nth-child(even),.gend{
+  background:color-mix(in srgb,var(--bg) 78%,transparent);
+  -webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
+.gcount{background:color-mix(in srgb,var(--bg) 78%,transparent)}
+#gbk input[type=text],#gbk input[type=password],#gbk textarea{
+  background:color-mix(in srgb,var(--ink) 5%,var(--bg))}
+  .gh .own{display:none}
+  
 </style>
 </head>
 <body>
@@ -573,8 +582,8 @@ function startEdit(slot,id,pw,text){
 function entry(x,isReply){
   const box=el(isReply?'div':'article',isReply?'gr':'ge'),head=el('div','gh');
   head.append(el('b','',x.name));
-  if(x.is_owner)head.append(el('small','own','령'));
-  head.append(el('small','',date(x.created_at)+(x.edited_at?' (수정됨)':'')));
+  if(x.is_owner)head.append(el('small','own',''));
+  head.append(el('small','',' (수정됨)':'')));
   const tx=el('p','gtx'+(x.locked?' lk':''),x.locked?'밀어를 속닥이는 중...':x.body);
   tx.dataset.id=x.id;
   const acts=el('div','gacts'),slot=el('div','gslot'),admin=gbAdmin!==null;
@@ -616,7 +625,7 @@ async function gbLoad(page){
     if(seq!==gbSeq)return;
     const last=Math.max(1,Math.ceil(d.total/GB_SIZE));
     if(page>last)return gbLoad(last);
-    gbPage=page;$('#gbc').textContent='사랑 '+d.total;
+    gbPage=page;$('#gbc').textContent='쌓인 마음들 '+d.total;
     list.replaceChildren(...(d.items.length?d.items.map(x=>entry(x,false)):[el('p','gempty','아직 남겨진 마음이 없어요 첫사랑을 남겨 주세요')]));
     pages.replaceChildren();
     if(last>1){
