@@ -537,9 +537,9 @@ function writeForm(parent){
   const two=el('div','two'+(admin?' one':'')),nm=field('text','nm','이름',20);
   nm.value=admin?OWNER_NAME:store.get('gbname','');two.append(nm);
   let pw=null;if(!admin){pw=field('password','pw','비밀번호',30);pw.minLength=4;pw.autocomplete='new-password';two.append(pw)}
-  const body=field('textarea','body',parent?'답글 남기기':'사랑을 전하여 보세요.',1000);
+  const body=field('textarea','body',parent?'답글 남기기':'령에게 사랑을 전하여 보세요',1000);
   const foot=el('div','gfoot'),lab=el('label','gsec'),sec=el('input');sec.type='checkbox';lab.append(sec,'은밀하게 전하기');
-  const act=el('span','act'),ok=el('button','',parent?'등록':'남기기');ok.type='submit';
+  const act=el('span','act'),ok=el('button','',parent?'등록':'전송');ok.type='submit';
   if(parent)act.append(btn('취소',()=>f.remove()));
   act.append(ok);foot.append(...(parent?[act]:[lab,act]));f.append(two,body,foot);
   f.onsubmit=e=>{e.preventDefault();busyRun(f,async()=>{
@@ -575,7 +575,7 @@ function entry(x,isReply){
   head.append(el('b','',x.name));
   if(x.is_owner)head.append(el('small','own','령'));
   head.append(el('small','',date(x.created_at)+(x.edited_at?' (수정됨)':'')));
-  const tx=el('p','gtx'+(x.locked?' lk':''),x.locked?'밀어를 속닥여요.':x.body);
+  const tx=el('p','gtx'+(x.locked?' lk':''),x.locked?'밀어를 속닥이는 중...':x.body);
   tx.dataset.id=x.id;
   const acts=el('div','gacts'),slot=el('div','gslot'),admin=gbAdmin!==null;
 
@@ -616,8 +616,8 @@ async function gbLoad(page){
     if(seq!==gbSeq)return;
     const last=Math.max(1,Math.ceil(d.total/GB_SIZE));
     if(page>last)return gbLoad(last);
-    gbPage=page;$('#gbc').textContent='방명록 '+d.total;
-    list.replaceChildren(...(d.items.length?d.items.map(x=>entry(x,false)):[el('p','gempty','아직 남겨진 마음이 없어요. 첫 사랑을 남겨 주세요.')]));
+    gbPage=page;$('#gbc').textContent='사랑 '+d.total;
+    list.replaceChildren(...(d.items.length?d.items.map(x=>entry(x,false)):[el('p','gempty','아직 남겨진 마음이 없어요 첫사랑을 남겨 주세요')]));
     pages.replaceChildren();
     if(last>1){
       const from=Math.floor((page-1)/5)*5+1,to=Math.min(last,from+4);
