@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>spirituality</title>
+<script>/* iOS: 작은 입력칸을 눌러도 화면이 확대되지 않게 (손가락 확대는 그대로 가능) */
+if(/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))document.querySelector('meta[name=viewport]').content+=', maximum-scale=1';</script>
 <meta name="description" content="spirituality">
 <meta property="og:title" content="spirituality"><meta property="og:description" content="pair · story · talk · link">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0d0d0d" media="(prefers-color-scheme: dark)">
@@ -209,11 +211,57 @@ a.lr{text-decoration:underline;text-underline-offset:3px;text-decoration-thickne
 .hd nav a:active{opacity:.45;transform:translateY(1px)}
 .hd nav a.pick::after{transform:scaleX(1)}
 .hd nav a:focus-visible{outline:1px solid var(--ink);outline-offset:3px}
+
+/* ===== guestbook: slides in from the right ===== */
+/* 제목: 원본 글꼴을 불러와 읽기 쉬운 k(cv01)를 사용 */
+@font-face{font-family:UFM;src:url('https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/unifrakturmaguntia/UnifrakturMaguntia-Book.ttf') format('truetype');font-display:swap}
+#gbk .big.script{font-family:UFM,'UnifrakturMaguntia',cursive;font-feature-settings:"cv01" 1;padding-right:.15em}
+main{transition:transform .65s cubic-bezier(.7,0,.2,1),visibility 0s}
+html.gb-on{overflow:hidden}
+html.gb-on main{transform:translateX(-100vw);visibility:hidden;transition:transform .65s cubic-bezier(.7,0,.2,1),visibility 0s .65s}
+#gbk{position:fixed;inset:0;z-index:30;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;transform:translateX(100%);visibility:hidden;transition:transform .65s cubic-bezier(.7,0,.2,1),visibility 0s .65s}
+html.gb-on #gbk{transform:none;visibility:visible;transition:transform .65s cubic-bezier(.7,0,.2,1),visibility 0s}
+.gw{position:relative;isolation:isolate;max-width:520px;margin:0 auto;padding:calc(100px + env(safe-area-inset-top,0px)) 22px calc(150px + env(safe-area-inset-bottom,0px));min-height:100%}
+.gw>.bgart{right:-34px;top:36px;width:180px;opacity:.16}
+/* guestbook UI — clean version */
+.gform{position:relative;display:grid;gap:8px;margin:0;border:1px solid var(--line);border-radius:14px;padding:12px;background:none}
+.gform .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.gform .two.one{grid-template-columns:1fr}
+#gbk input[type=text],#gbk input[type=password],#gbk textarea{font:inherit;font-size:12.5px;color:inherit;width:100%;min-width:0;border:1px solid transparent;border-radius:10px;padding:9px 12px;background:color-mix(in srgb,var(--ink) 5%,transparent);outline:0;transition:border-color .2s,background .2s}
+#gbk textarea{resize:none;min-height:84px;line-height:1.6}
+#gbk input::placeholder,#gbk textarea::placeholder{color:var(--mid);opacity:.85}
+#gbk input:focus,#gbk textarea:focus{border-color:color-mix(in srgb,var(--ink) 35%,transparent);background:color-mix(in srgb,var(--ink) 3%,transparent)}
+.gfoot{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.gsec{display:flex;align-items:center;gap:6px;cursor:pointer;color:var(--mid);font-size:11px}.gsec input{margin:0;accent-color:var(--ink)}
+.gfoot .act{display:flex;gap:8px;margin-left:auto;align-items:center}
+/* submit buttons (남기기 / 로그인 / 답글 등록 ...): semi-transparent */
+#gbk .gform button[type=submit]{background:color-mix(in srgb,var(--ink) 22%,transparent);color:var(--ink);border:1px solid color-mix(in srgb,var(--ink) 30%,transparent);padding:5px 16px;border-radius:999px;font-size:11px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#gbk .gform button[type=submit]:hover{background:color-mix(in srgb,var(--ink) 30%,transparent);color:var(--ink)}
+.gcount{margin:30px 0 0;padding-bottom:8px;border-bottom:1px solid var(--line);font-size:12px;font-weight:700;letter-spacing:-.04em}
+.ge,.ge:nth-child(even){border:0;border-bottom:1px solid var(--line);border-radius:0;padding:16px 2px 14px;margin:0;background:none}
+.gh{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px}.gh b{font-size:13px;letter-spacing:-.04em;overflow-wrap:anywhere}.gh small{color:var(--mid);font-size:10px}
+.gh .own{border:0;border-radius:99px;padding:1px 8px;background:color-mix(in srgb,var(--ink) 9%,transparent);color:var(--ink);font-size:9.5px}
+.gtx{margin:7px 0 0;line-height:1.75;font-size:12.5px;white-space:pre-wrap;overflow-wrap:anywhere}.gtx.lk{color:var(--mid)}
+.gacts{display:flex;justify-content:flex-end;gap:14px;margin-top:8px}
+#gbk .tb{border:0;border-radius:0;padding:3px 0;background:none;color:var(--mid);font-size:11px}
+#gbk .tb:hover{background:none;color:var(--ink)}
+.gre{margin:12px 0 0 2px;padding-left:14px;border-left:1px solid var(--line)}
+.gr{padding:10px 0 0;position:relative}.gr+.gr{margin-top:6px}
+.gslot .gform{margin-top:10px;padding:10px;border-radius:12px}
+.gempty{color:var(--mid);text-align:center;padding:36px 0}
+.gpages{display:flex;justify-content:center;flex-wrap:wrap;gap:4px;margin:20px 0}
+.gpages button{border-color:transparent;min-width:28px;padding:3px 8px}
+.gpages button[aria-current]{background:var(--ink);color:var(--bg)}
+.gend{display:flex;justify-content:space-between;margin-top:30px;border-top:1px solid var(--line);padding-top:6px}
+#gbk button:disabled{opacity:.4;cursor:default}
+html.gb-on .deco{opacity:.28}.deco{transition:background .5s,opacity .5s}
+.gend{background:color-mix(in srgb,var(--bg) 82%,transparent)}
+@media (max-width:360px){.hd{padding-left:12px;padding-right:12px}.hd a{margin-left:8px}}
+@media (prefers-reduced-motion:reduce){main,#gbk,html.gb-on main,html.gb-on #gbk{transition:none}}
 </style>
 </head>
 <body>
 <div class="deco" id="d-tl" aria-hidden="true"></div><div class="deco" id="d-corner2" aria-hidden="true"></div><div class="deco" id="d-corner" aria-hidden="true"></div><div class="deco" id="d-vine" aria-hidden="true"></div><div id="prog"></div><div id="toast"></div>
-<header class="hd"><span class="tight">spirituality</span><nav><a data-t="home">home</a><a data-t="pair">pair</a><a data-t="story">story</a><a data-t="au">au</a><a data-t="gallery">gallery</a></nav></header>
+<header class="hd"><span class="tight">spirituality</span><nav><a data-t="home">home</a><a data-t="pair">pair</a><a data-t="story">story</a><a data-t="au">au</a><a data-t="gallery">gallery</a><a data-t="guestbook">guestbook</a></nav></header>
 
 <main>
 <section class="sec" id="home">
@@ -251,6 +299,19 @@ a.lr{text-decoration:underline;text-underline-offset:3px;text-decoration-thickne
 
 </main>
 
+<aside id="gbk" aria-label="guestbook" tabindex="-1" inert>
+<div class="gw">
+  <div class="bgart i-new" aria-hidden="true"></div>
+  <div class="big script" aria-hidden="true">guestbook</div>
+  <div id="gbw"></div>
+  <p class="gcount" id="gbc">방명록</p>
+  <div id="gbl" aria-live="polite"></div>
+  <div class="gpages" id="gbp"></div>
+  <div class="gend"><button class="tb" id="gbback">‹ 돌아가기</button><button class="tb" id="gbadm">관리</button></div>
+  <div id="gbas"></div>
+</div>
+</aside>
+
 <div class="ipod" id="ip"><button class="mn" id="mn" aria-label="minimize player">–</button>
   <div class="scr"><div class="np" id="npv"><div class="art"><canvas id="art"></canvas></div><div class="tx"><b id="tt"></b><span>spirituality</span></div></div><div class="tl" id="tl" hidden></div>
   <div class="bar"><span id="tc">0:00</span><b><i id="pgb"></i></b><span id="td">0:00</span></div></div>
@@ -275,9 +336,9 @@ const cv=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim(
 /* blur in/out on scroll */
 const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('in',e.isIntersecting)),{threshold:.1});
 function obs(){$$('.rv:not([data-o])').forEach(e=>{e.dataset.o=1;io.observe(e)})}
-$$('.hd a').forEach(a=>a.onclick=()=>{document.getElementById(a.dataset.t).scrollIntoView({behavior:'smooth'});try{history.replaceState(null,'','#'+a.dataset.t)}catch(e){}});
+$$('.hd a').forEach(a=>a.onclick=()=>navTo(a.dataset.t));
 $$('.hd nav a').forEach(a=>a.addEventListener('click',()=>{a.classList.add('pick');setTimeout(()=>a.classList.remove('pick'),600)}));
-var HT=37,ST=90;function onScroll(){busy=false;const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;$('#prog').style.width=(h>0?y/h*100:0)+'%';
+var HT=37,ST=90;function onScroll(){busy=false;if(document.documentElement.classList.contains('gb-on'))return;const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;$('#prog').style.width=(h>0?y/h*100:0)+'%';
 sp=h>0?y/h:0;deco(y);
 
 const c=$$('.sk');c.forEach((e,i)=>{const nx=c[i+1];if(!nx)return;const p=Math.max(0,Math.min(1,1-(nx.getBoundingClientRect().top-(ST+i*16)-16)/260));const sc=1-p*.04;e.style.transform='scale('+sc+')';const q=Math.max(0,Math.min(1,(p-.3)/.55));[...e.children].forEach(k=>{if(k.classList.contains('stt')){k.style.transform='scale('+1/sc+')';const r=k.getBoundingClientRect();k.style.opacity=Math.max(0,Math.min(1,(r.bottom-HT)/r.height))}else k.style.opacity=1-q})})}
@@ -400,8 +461,191 @@ document.addEventListener('visibilitychange',garm)}
 function fit(){$$('.sk').forEach((e,i)=>{const t=e.offsetHeight>innerHeight-(ST+i*16)-24;e.style.position=t?'relative':'';e.style.top=t?'auto':''})}
 addEventListener('resize',fit);fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
 obs();onScroll();
+
+/* ===================== guestbook ===================== */
+/* ✎ Supabase 연결: Project URL 과 publishable key(또는 anon key)만 넣으세요.
+   secret / service_role 키는 절대 넣으면 안 돼요! */
+const SB_URL='https://znmppzbubkvbusabizeo.supabase.co';
+const SB_KEY='sb_publishable_WMx4OVR8YU3A9O5eHvTmaw_80cQUPLT';   // 예: 'sb_publishable_...'
+const OWNER_NAME='brokenglasses';
+const GB_SIZE=10;
+
+let gbPage=1,gbAdmin=null,gbSeq=0,gbPending=null,gbPod=false;
+const gbEl=$('#gbk'),root=document.documentElement;
+const gbIsOpen=()=>root.classList.contains('gb-on');
+
+function gbOpen(push){
+  if(gbIsOpen())return;
+  if(push)try{history.pushState({gb:1},'','#guestbook')}catch(e){}
+  /* 글이 가려지지 않게 플레이어는 잠깐 접어 둬요 (음악은 계속 나와요) */
+  gbPod=!ip.classList.contains('mini');if(gbPod){ip.classList.add('mini');$('#mn').textContent='pod'}
+  root.classList.add('gb-on');gbEl.inert=false;$('main').inert=true;
+  gbEl.scrollTop=0;$('#prog').style.width='0';
+  gbEl.focus({preventScroll:true});gbLoad(1);
+}
+function gbHide(){
+  if(gbPod){ip.classList.remove('mini');$('#mn').textContent='–';place(parseFloat(ip.style.left),parseFloat(ip.style.top));gbPod=false}
+  root.classList.remove('gb-on');gbEl.inert=true;$('main').inert=false;onScroll();
+  const t=gbPending;gbPending=null;
+  if(t){try{history.replaceState(null,'','#'+t)}catch(e){}
+    requestAnimationFrame(()=>document.getElementById(t).scrollIntoView({behavior:'smooth'}))}
+}
+function gbClose(target){
+  gbPending=target||null;
+  if(history.state&&history.state.gb)history.back();           // hashchange → route()
+  else{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}gbHide()}
+}
+function navTo(t){
+  if(t==='guestbook'){if(gbIsOpen())gbEl.scrollTo({top:0,behavior:'smooth'});else gbOpen(true);return}
+  if(gbIsOpen()){gbClose(t);return}
+  document.getElementById(t).scrollIntoView({behavior:'smooth'});try{history.replaceState(null,'','#'+t)}catch(e){}
+}
+function route(){
+  if(location.hash==='#guestbook')gbOpen(false);
+  else if(gbIsOpen())gbHide();
+  else goHash();
+}
+$('#gbback').onclick=()=>gbClose();
+addEventListener('keydown',e=>{if(e.key==='Escape'&&gbIsOpen())gbClose()});
+{let p=null;   // 오른쪽으로 쓸어 넘기면 돌아가기
+gbEl.addEventListener('touchstart',e=>{p=e.touches.length===1&&!e.target.closest('input,textarea')?[e.touches[0].clientX,e.touches[0].clientY]:null},{passive:true});
+gbEl.addEventListener('touchend',e=>{if(!p)return;const dx=e.changedTouches[0].clientX-p[0],dy=e.changedTouches[0].clientY-p[1];p=null;if(dx>90&&dx>Math.abs(dy)*2)gbClose()},{passive:true});}
+
+async function rpc(fn,args){
+  if(!SB_URL||!SB_KEY)throw new Error('방명록이 아직 연결되지 않았어요.');
+  const h={apikey:SB_KEY,'Content-Type':'application/json'};
+  if(SB_KEY.startsWith('eyJ'))h.Authorization='Bearer '+SB_KEY;
+  let r;try{r=await fetch(SB_URL.replace(/\/+$/,'')+'/rest/v1/rpc/'+fn,{method:'POST',headers:h,body:JSON.stringify(args)})}
+  catch(e){throw new Error('연결하지 못했어요. 잠시 후 다시 시도해 주세요.')}
+  const txt=await r.text();let d=null;try{d=txt?JSON.parse(txt):null}catch(e){}
+  if(!r.ok){console.warn(fn,r.status,d);throw new Error(d&&d.code==='P0001'?d.message:'요청에 실패했어요. ('+r.status+')')}
+  return d;
+}
+
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function btn(label,fn,cls='tb'){const b=el('button',cls,label);b.type='button';b.onclick=fn;return b}
+function field(type,name,ph,max){const i=el(type==='textarea'?'textarea':'input');if(type!=='textarea')i.type=type;i.name=name;i.placeholder=ph;i.setAttribute('aria-label',ph);i.maxLength=max;i.required=true;return i}
+function date(v){const d=new Date(v),z=n=>String(n).padStart(2,'0');return `${d.getFullYear()}.${z(d.getMonth()+1)}.${z(d.getDate())} ${z(d.getHours())}:${z(d.getMinutes())}`}
+async function busyRun(form,job){
+  const b=form.querySelector('[type=submit]');if(b.disabled)return;b.disabled=true;
+  try{await job()}catch(e){toast(e.message)}finally{b.disabled=false}
+}
+
+/* 글쓰기 / 답글 폼 (답글은 주인장 로그인 상태에서만 열려요) */
+function writeForm(parent){
+  const f=el('form','gform'),admin=gbAdmin!==null;
+  const two=el('div','two'+(admin?' one':'')),nm=field('text','nm','이름',20);
+  nm.value=admin?OWNER_NAME:store.get('gbname','');two.append(nm);
+  let pw=null;if(!admin){pw=field('password','pw','비밀번호',30);pw.minLength=4;pw.autocomplete='new-password';two.append(pw)}
+  const body=field('textarea','body',parent?'답글 남기기':'사랑을 전하여 보세요.',1000);
+  const foot=el('div','gfoot'),lab=el('label','gsec'),sec=el('input');sec.type='checkbox';lab.append(sec,'은밀하게 전하기');
+  const act=el('span','act'),ok=el('button','',parent?'등록':'남기기');ok.type='submit';
+  if(parent)act.append(btn('취소',()=>f.remove()));
+  act.append(ok);foot.append(...(parent?[act]:[lab,act]));f.append(two,body,foot);
+  f.onsubmit=e=>{e.preventDefault();busyRun(f,async()=>{
+    if(!nm.value.trim()||!body.value.trim())throw new Error('이름과 내용을 적어 주세요.');
+    await rpc('gb_post',{p_name:nm.value,p_pw:pw?pw.value:null,p_body:body.value,p_secret:sec.checked,p_parent:parent,p_admin:gbAdmin});
+    if(!admin)store.set('gbname',nm.value.trim());
+    toast('령에게 사랑을 전하는 중...');
+    if(parent)await gbLoad(gbPage);else{drawWrite();await gbLoad(1)}
+  })};
+  return f;
+}
+function drawWrite(){$('#gbw').replaceChildren(writeForm(null))}
+
+/* 비밀번호 한 줄 확인 */
+function askPw(slot,label,run){
+  const f=el('form','gform'),pw=field('password','pw','비밀번호',200);pw.autocomplete='off';
+  const foot=el('div','gfoot'),act=el('span','act'),ok=el('button','',label);ok.type='submit';
+  act.append(btn('취소',()=>f.remove()),ok);foot.append(act);f.append(pw,foot);
+  f.onsubmit=e=>{e.preventDefault();busyRun(f,()=>run(pw.value))};
+  slot.replaceChildren(f);pw.focus({preventScroll:true});
+}
+
+function startEdit(slot,id,pw,text){
+  const f=el('form','gform'),body=field('textarea','body','내용',1000);body.value=text;
+  const foot=el('div','gfoot'),act=el('span','act'),ok=el('button','','수정 완료');ok.type='submit';
+  act.append(btn('취소',()=>f.remove()),ok);foot.append(act);f.append(body,foot);
+  f.onsubmit=e=>{e.preventDefault();busyRun(f,async()=>{await rpc('gb_edit',{p_id:id,p_pw:pw,p_body:body.value});toast('수정했어요');await gbLoad(gbPage)})};
+  slot.replaceChildren(f);
+}
+
+function entry(x,isReply){
+  const box=el(isReply?'div':'article',isReply?'gr':'ge'),head=el('div','gh');
+  head.append(el('b','',x.name));
+  if(x.is_owner)head.append(el('small','own','령'));
+  head.append(el('small','',date(x.created_at)+(x.edited_at?' (수정됨)':'')));
+  const tx=el('p','gtx'+(x.locked?' lk':''),x.locked?'밀어를 속닥여요.':x.body);
+  tx.dataset.id=x.id;
+  const acts=el('div','gacts'),slot=el('div','gslot'),admin=gbAdmin!==null;
+
+  if(x.locked)acts.append(btn('열기',()=>askPw(slot,'열기',async pw=>{
+    const d=await rpc('gb_reveal',{p_id:x.id,p_pw:pw});
+    for(const [id,body] of Object.entries(d.bodies)){
+      const t=$('#gbl').querySelector('.gtx[data-id="'+Number(id)+'"]');
+      if(t){t.textContent=body;t.classList.remove('lk');t.parentElement.querySelector(':scope>.gacts>.open')?.remove()}
+    }
+    slot.replaceChildren();
+  }),'tb open'));
+  if(!isReply&&admin)acts.append(btn('답글',()=>slot.replaceChildren(writeForm(x.id))));
+
+  /* 수정: 주인장 글은 주인장만, 방문자 글은 글쓴이 비밀번호로만 */
+  if(x.is_owner?admin:!admin)acts.append(btn('수정',()=>{
+    const go=async pw=>{
+      const d=await rpc('gb_reveal',{p_id:x.id,p_pw:pw});
+      startEdit(slot,x.id,pw,d.bodies[x.id]);
+    };
+    if(admin)go(gbAdmin).catch(e=>toast(e.message));else askPw(slot,'확인',go);
+  }));
+  /* 삭제: 글 비밀번호, 주인장은 전부 가능 */
+  if(!x.is_owner||admin)acts.append(btn('삭제',()=>{
+    const del=async pw=>{await rpc('gb_delete',{p_id:x.id,p_pw:pw});toast('삭제했어요');await gbLoad(gbPage)};
+    if(admin){if(confirm('이 글을 삭제할까요?'+(isReply?'':' 답글도 함께 지워져요.')))del(gbAdmin).catch(e=>toast(e.message))}
+    else askPw(slot,'삭제',del);
+  }));
+  box.append(head,tx,acts,slot);
+  if(!isReply&&x.replies.length){const w=el('div','gre');w.append(...x.replies.map(r=>entry(r,true)));box.append(w)}
+  return box;
+}
+
+async function gbLoad(page){
+  const seq=++gbSeq,list=$('#gbl'),pages=$('#gbp');
+  if(!list.children.length)list.replaceChildren(el('p','gempty','불러오는 중…'));
+  try{
+    const d=await rpc('gb_list',{p_page:page,p_size:GB_SIZE,p_admin:gbAdmin});
+    if(seq!==gbSeq)return;
+    const last=Math.max(1,Math.ceil(d.total/GB_SIZE));
+    if(page>last)return gbLoad(last);
+    gbPage=page;$('#gbc').textContent='방명록 '+d.total;
+    list.replaceChildren(...(d.items.length?d.items.map(x=>entry(x,false)):[el('p','gempty','아직 남겨진 마음이 없어요. 첫 사랑을 남겨 주세요.')]));
+    pages.replaceChildren();
+    if(last>1){
+      const from=Math.floor((page-1)/5)*5+1,to=Math.min(last,from+4);
+      const add=(label,n)=>{const b=btn(label,async()=>{await gbLoad(n);gbEl.scrollTo({top:$('#gbc').offsetTop-60,behavior:'smooth'})},'');if(n===page&&label===String(n))b.setAttribute('aria-current','page');pages.append(b)};
+      if(from>1)add('‹',from-1);
+      for(let n=from;n<=to;n++)add(String(n),n);
+      if(to<last)add('›',to+1);
+    }
+  }catch(e){
+    if(seq!==gbSeq)return;
+    const p=el('p','gempty',e.message+' ');p.append(btn('다시 시도',()=>gbLoad(page)));
+    list.replaceChildren(p);pages.replaceChildren();
+  }
+}
+
+/* 주인장 모드 (비밀번호는 저장하지 않아요. 새로고침하면 해제) */
+$('#gbadm').onclick=()=>{
+  if(gbAdmin!==null){gbAdmin=null;$('#gbadm').textContent='관리';drawWrite();$('#gbl').replaceChildren();gbLoad(gbPage);toast('관리 모드를 껐어요');return}
+  askPw($('#gbas'),'로그인',async pw=>{
+    if(!await rpc('gb_admin_check',{p_pw:pw}))throw new Error('비밀번호가 맞지 않아요.');
+    gbAdmin=pw;$('#gbas').replaceChildren();$('#gbadm').textContent='관리 끄기';drawWrite();await gbLoad(gbPage);toast('주인장 모드');gbEl.scrollTo({top:0,behavior:'smooth'});
+  });
+  $('#gbas').scrollIntoView({block:'nearest'});
+};
+drawWrite();
+/* =================== /guestbook =================== */
 function goHash(){const h=location.hash.slice(1),e=h&&document.getElementById(h);if(e)e.scrollIntoView({behavior:'smooth'})}
-addEventListener('hashchange',goHash);setTimeout(goHash,400);
+addEventListener('hashchange',route);if(location.hash==='#guestbook')gbOpen(false);else setTimeout(goHash,400);
 
 /* story stack: keep the 16px steps even when the stack scrolls away */
 function eqStack(){const c=[...document.querySelectorAll('.sk')];if(!c.length)return;c.forEach(e=>e.style.marginBottom='');const h=c.map(e=>e.offsetHeight);c.forEach((e,i)=>e.style.marginBottom=(h[0]-h[i]-16*i)+'px');const ov=Math.max(0,...h.map((x,i)=>x-h[0]+16*i));c[0].parentElement.style.paddingBottom='calc(2vh + '+ov+'px)';const hd=document.querySelector('.hd');HT=hd?hd.offsetHeight:37;ST=HT+45.2+8;document.documentElement.style.setProperty('--st',ST+'px');fit();onScroll()}
