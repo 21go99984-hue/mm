@@ -369,7 +369,7 @@ const ip=$('#ip');let dg0=null,sx=0,sy=0,mv=0;
 const VW=()=>document.documentElement.clientWidth||innerWidth,M=8;
 function place(x,y){x=Math.max(M,Math.min(VW()-ip.offsetWidth-M,x));y=Math.max(M,Math.min(innerHeight-ip.offsetHeight-M,y));ip.style.left=x+'px';ip.style.top=y+'px'}
 function setMini(m){ip.classList.toggle('mini',m);$('#mn').textContent=m?'pod':'–';store.set('imini',m);place(parseFloat(ip.style.left)||0,parseFloat(ip.style.top)||0)}
-if(store.get('imini',true)){ip.classList.add('mini');$('#mn').textContent='pod'}
+if(false){ip.classList.add('mini');$('#mn').textContent='pod'}
 place(14,48);
 ip.addEventListener('pointerdown',e=>{if(e.target.closest('button')&&!ip.classList.contains('mini'))return;const r=ip.getBoundingClientRect();dg0=[e.clientX-r.left,e.clientY-r.top];sx=e.clientX;sy=e.clientY;mv=0;ip.setPointerCapture(e.pointerId);ip.style.cursor='grabbing'});
 ip.addEventListener('pointermove',e=>{if(!dg0)return;mv=Math.max(mv,Math.hypot(e.clientX-sx,e.clientY-sy));place(e.clientX-dg0[0],e.clientY-dg0[1])});
@@ -407,7 +407,7 @@ function goHash(){const h=location.hash.slice(1),e=h&&document.getElementById(h)
 addEventListener('hashchange',goHash);setTimeout(goHash,400);
 
 /* story stack: keep the 16px steps even when the stack scrolls away */
-function eqStack(){const c=[...document.querySelectorAll('.sk')];if(!c.length)return;c.forEach(e=>e.style.marginBottom='');const h=c.map(e=>e.offsetHeight);c.forEach((e,i)=>e.style.marginBottom=(h[0]-h[i]-16*i)+'px')}
+function eqStack(){const c=[...document.querySelectorAll('.sk')];if(!c.length)return;c.forEach(e=>e.style.marginBottom='');const h=c.map(e=>e.offsetHeight);c.forEach((e,i)=>e.style.marginBottom=(h[0]-h[i]-16i)+'px');const ov=Math.max(0,...h.map((x,i)=>x-h[0]+16i));c[0].parentElement.style.paddingBottom='calc(2vh + '+ov+'px)'}
 eqStack();addEventListener('resize',eqStack);addEventListener('load',eqStack);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(eqStack);
 </script>
 </body>
