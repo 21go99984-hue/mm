@@ -272,6 +272,19 @@ html.gb-on .deco{opacity:.28}.deco{transition:background .5s,opacity .5s}
   background:color-mix(in srgb,var(--bg) 88%,transparent);
   color:var(--ink);padding:4px 12px;border-radius:999px}
   .gend{border-top:0}
+  /* 글 칸: 여백 늘리고, 가장자리가 자연스럽게 풀리는 블러 */
+.ge,.ge:nth-child(even){
+  background:none;-webkit-backdrop-filter:none;backdrop-filter:none;
+  position:relative;isolation:isolate;padding:26px 8px 24px}
+.ge::before{
+  content:"";position:absolute;inset:-14px -16px;z-index:-1;pointer-events:none;
+  background:color-mix(in srgb,var(--bg) 72%,transparent);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  -webkit-mask-image:linear-gradient(to right,transparent,#000 14%,#000 86%,transparent),
+                     linear-gradient(to bottom,transparent,#000 24%,#000 76%,transparent);
+  mask-image:linear-gradient(to right,transparent,#000 14%,#000 86%,transparent),
+             linear-gradient(to bottom,transparent,#000 24%,#000 76%,transparent);
+  -webkit-mask-composite:source-in;mask-composite:intersect}
 </style>
 </head>
 <body>
