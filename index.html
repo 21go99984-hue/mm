@@ -625,7 +625,7 @@ async function gbLoad(page){
     if(seq!==gbSeq)return;
     const last=Math.max(1,Math.ceil(d.total/GB_SIZE));
     if(page>last)return gbLoad(last);
-    gbPage=page;$('#gbc').textContent='쌓인 마음'+d.total;
+    gbPage=page;$('#gbc').textContent='쌓인 마음 '+d.total;
     list.replaceChildren(...(d.items.length?d.items.map(x=>entry(x,false)):[el('p','gempty','아직 남겨진 마음이 없어요 첫사랑을 남겨 주세요')]));
     pages.replaceChildren();
     if(last>1){
