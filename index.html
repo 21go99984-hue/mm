@@ -407,7 +407,7 @@ function goHash(){const h=location.hash.slice(1),e=h&&document.getElementById(h)
 addEventListener('hashchange',goHash);setTimeout(goHash,400);
 
 /* story stack: keep the 16px steps even when the stack scrolls away */
-function eqStack(){const c=[...document.querySelectorAll('.sk')];if(!c.length)return;c.forEach(e=>e.style.marginBottom='');const h=c.map(e=>e.offsetHeight);c.forEach((e,i)=>e.style.marginBottom=(h[0]-h[i]-16i)+'px');const ov=Math.max(0,...h.map((x,i)=>x-h[0]+16i));c[0].parentElement.style.paddingBottom='calc(2vh + '+ov+'px)'}
+function eqStack(){const c=[...document.querySelectorAll('.sk')];if(!c.length)return;c.forEach(e=>e.style.marginBottom='');const h=c.map(e=>e.offsetHeight);c.forEach((e,i)=>e.style.marginBottom=(h[0]-h[i]-16*i)+'px');const ov=Math.max(0,...h.map((x,i)=>x-h[0]+16*i));c[0].parentElement.style.paddingBottom='calc(2vh + '+ov+'px)'}
 eqStack();addEventListener('resize',eqStack);addEventListener('load',eqStack);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(eqStack);
 </script>
 </body>
