@@ -267,8 +267,10 @@ html.gb-on .deco{opacity:.28}.deco{transition:background .5s,opacity .5s}
   .gh .own{display:none}
     .gh .own{display:none}
   #gbk:focus,#gbk:focus-visible{outline:none}
-  .gend{background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
-.gend .tb{text-shadow:0 0 6px var(--bg),0 0 10px var(--bg),0 0 14px var(--bg)}
+.gend{background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+#gbk .gend .tb{
+  background:color-mix(in srgb,var(--bg) 88%,transparent);
+  color:var(--ink);padding:4px 12px;border-radius:999px}
 </style>
 </head>
 <body>
