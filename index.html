@@ -288,15 +288,14 @@ html.gb-on .deco{opacity:.28}.deco{transition:background .5s,opacity .5s}
   .gcount{background:none;text-shadow:0 0 6px var(--bg),0 0 12px var(--bg)}
   /* 접힌 아이팟 버튼: 글자 대신 음표 아이콘 */
 .ipod.mini .mn{position:relative;font-size:0;color:transparent;line-height:0}
-.ipod.mini .mn::after{
-  content:"";position:absolute;inset:0;background:#2a2a2a;
-  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='6.5' cy='18' r='3'/%3E%3Ccircle cx='17.5' cy='16' r='3'/%3E%3Crect x='8.6' y='5' width='2' height='13'/%3E%3Crect x='18.6' y='2.6' width='2' height='13.4'/%3E%3Cpath d='M8.6 5.2 20.6 2.6V6L8.6 8.6z'/%3E%3C/svg%3E") center/48% no-repeat;
-  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='6.5' cy='18' r='3'/%3E%3Ccircle cx='17.5' cy='16' r='3'/%3E%3Crect x='8.6' y='5' width='2' height='13'/%3E%3Crect x='18.6' y='2.6' width='2' height='13.4'/%3E%3Cpath d='M8.6 5.2 20.6 2.6V6L8.6 8.6z'/%3E%3C/svg%3E") center/48% no-repeat}
+.ipod.mini .mn::after{content:"";position:absolute;inset:0;background:#8e8e93;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 199 199'%3E%3Cpath d='M180.0 0.8 171.2 0.5 70.8 19.5 66.0 23.0 64.5 27.2 64.8 118.8 63.8 141.5 62.2 146.0 59.0 148.2 34.0 153.5 26.2 157.0 19.8 162.5 15.8 170.2 15.2 178.5 18.0 187.0 24.2 194.0 36.2 198.8 51.0 197.8 59.8 195.0 66.5 191.0 70.5 187.0 74.5 179.8 76.5 163.5 76.2 70.5 77.5 65.8 84.2 63.0 165.0 48.0 169.8 48.8 171.8 51.5 171.2 123.2 166.0 128.5 140.5 133.8 130.0 139.5 123.8 148.0 122.5 160.0 124.8 166.2 128.5 171.5 136.8 177.0 145.0 178.8 163.8 176.2 171.2 172.8 178.0 166.5 182.2 157.8 183.5 148.5 183.5 7.0 182.2 3.0Z'/%3E%3C/svg%3E") center/52% no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 199 199'%3E%3Cpath d='M180.0 0.8 171.2 0.5 70.8 19.5 66.0 23.0 64.5 27.2 64.8 118.8 63.8 141.5 62.2 146.0 59.0 148.2 34.0 153.5 26.2 157.0 19.8 162.5 15.8 170.2 15.2 178.5 18.0 187.0 24.2 194.0 36.2 198.8 51.0 197.8 59.8 195.0 66.5 191.0 70.5 187.0 74.5 179.8 76.5 163.5 76.2 70.5 77.5 65.8 84.2 63.0 165.0 48.0 169.8 48.8 171.8 51.5 171.2 123.2 166.0 128.5 140.5 133.8 130.0 139.5 123.8 148.0 122.5 160.0 124.8 166.2 128.5 171.5 136.8 177.0 145.0 178.8 163.8 176.2 171.2 172.8 178.0 166.5 182.2 157.8 183.5 148.5 183.5 7.0 182.2 3.0Z'/%3E%3C/svg%3E") center/52% no-repeat}
 .ipod.mini.on .mn{animation:none}
   /* 소개글: 가장자리가 풀리는 블러 판 */
 .info>.ib{
   position:relative;isolation:isolate;
-  margin:0 -22px;padding:26px 22px 24px}
+  margin:0 -48px;padding:26px 48px 24px
 .info>.ib::before{
   content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
   background:color-mix(in srgb,var(--bg) 78%,transparent);
@@ -397,7 +396,11 @@ addEventListener('resize',onScroll);
 $('#th').onclick=()=>{const r=document.documentElement,d=matchMedia('(prefers-color-scheme:dark)').matches,c=r.dataset.theme||(d?'dark':'light');r.dataset.theme=c==='dark'?'light':'dark';setTimeout(onScroll,60)};
 $('#cp').onclick=async()=>{if(navigator.share){try{await navigator.share({title:'spirituality',url:location.href});return}catch(e){}}copy(location.href,'link copied')};
 let stars=true;$('#st').onclick=()=>{stars=!stars;$('#st').classList.toggle('on',stars);toast(stars?'stars on':'stars off')};
-addEventListener('pointerdown',e=>{if(!stars||e.target.closest('button,a,input,textarea,label,.ipod'))return;const s=document.createElement('span');s.className='star';s.textContent='✦';s.style.left=e.clientX-8+'px';s.style.top=e.clientY-8+'px';document.body.appendChild(s);setTimeout(()=>s.remove(),900)});
+let lx=0,ly=0;
+function star(x,y){const s=document.createElement('span');s.className='star';s.textContent='✦';s.style.left=x-8+'px';s.style.top=y-8+'px';document.body.appendChild(s);setTimeout(()=>s.remove(),900)}
+const noStar='button,a,input,textarea,label,.ipod';
+addEventListener('pointerdown',e=>{if(!stars||e.target.closest(noStar))return;star(e.clientX,e.clientY)});
+addEventListener('pointermove',e=>{if(!stars||e.pointerType==='touch'||e.target.closest(noStar))return;if(Math.hypot(e.clientX-lx,e.clientY-ly)<26)return;lx=e.clientX;ly=e.clientY;star(e.clientX,e.clientY)});
 /* verses */
 
 let vn=store.get('vn',0)+1;store.set('vn',vn);let fv=store.get('fv',null);if(!fv){fv=new Date().toLocaleDateString('ko-KR');store.set('fv',fv)}$('#vn').textContent='visit no. '+vn+' · since '+fv;
