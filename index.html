@@ -23,7 +23,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:PKR,Pretendard,'
 #prog{position:fixed;left:0;top:0;height:2px;background:var(--ink);z-index:41;width:0}
 .hd{position:fixed;left:0;right:0;top:0;z-index:40;display:flex;justify-content:space-between;padding:calc(10px + env(safe-area-inset-top,0px)) 18px 10px;color:var(--ink);background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);transition:background .5s,color .5s;font-size:11px;letter-spacing:-.03em}
 .hd a{color:inherit;margin-left:12px;cursor:pointer}
-main{max-width:520px;margin:0 auto;padding:0 22px 80px}.sec:not(#story){overflow-x:clip}#story .stack{margin-top:45.2px}.stt{position:absolute;left:0;right:0;bottom:100%;margin-bottom:10px;transform-origin:50% calc(100% + 10px);pointer-events:none}.stt .big{margin:0}.sdeco .bgart{will-change:opacity}.sdeco{position:absolute;top:0;bottom:0;left:50%;width:100vw;margin-left:-50vw;z-index:0;overflow:hidden;pointer-events:none}#story .stack{z-index:1}.bgw{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;opacity:0;transition:opacity .45s ease}html.gb-on .bgw{opacity:0!important}
+main{max-width:520px;margin:0 auto;padding:0 22px 80px}.sec:not(#story){overflow-x:clip}#story .stack{margin-top:45.2px}.stt{position:absolute;left:0;right:0;bottom:100%;margin-bottom:10px;transform-origin:50% calc(100% + 10px);pointer-events:none}.stt .big{margin:0}.sdeco .bgart{will-change:opacity}.sdeco{--e:22px;position:absolute;top:0;bottom:0;left:calc(-1*var(--e));right:calc(-1*var(--e));z-index:0;overflow:hidden;pointer-events:none}#story .stack{z-index:1}.bgw{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;opacity:0;transition:opacity .45s ease}html.gb-on .bgw{opacity:0!important}
 .sec{padding:76px 0 24px}
 .tight{letter-spacing:-.05em;font-weight:700}.script{font-family:PKR,'UnifrakturMaguntia','Pinyon Script',cursive;font-synthesis:none;font-weight:400}
 h2{margin:0 0 10px;font-size:13px;letter-spacing:-.05em}
@@ -323,6 +323,8 @@ html.gb-on .deco{opacity:.28}.deco{transition:background .5s,opacity .5s}
 .ddw span.h::after{content:"";position:absolute;bottom:-5px;left:50%;width:3px;height:3px;margin-left:-1.5px;border-radius:50%;background:#ffffffaa}
 .ddw span.a::after{background:#fff}
 .dds{border:1.5px solid #8c8e8e;border-top:0;border-radius:0 0 11px 11px;background:linear-gradient(#a6a8a8,#9ea0a0);padding:0 8px;max-height:108px;overflow-y:auto;-webkit-mask-image:linear-gradient(#000 calc(100% - 14px),transparent);mask-image:linear-gradient(#000 calc(100% - 14px),transparent)}
+/* 데스크톱: 기본 스크롤바(화살표 달린 두꺼운 막대) 대신 얇은 막대 */
+@supports not selector(::-webkit-scrollbar){.dds,.tl{scrollbar-width:thin;scrollbar-color:#ffffff88 transparent}}.dds::-webkit-scrollbar,.tl::-webkit-scrollbar{width:4px}.dds::-webkit-scrollbar-track,.tl::-webkit-scrollbar-track{background:transparent}.dds::-webkit-scrollbar-thumb,.tl::-webkit-scrollbar-thumb{background:#ffffff88;border-radius:4px}.dds::-webkit-scrollbar-button,.tl::-webkit-scrollbar-button{display:none;width:0;height:0}
 .ddi{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid #ffffff55}
 .ddi:last-child{border:0}
 .ddi b{display:block;font-size:10px;font-weight:700}
@@ -364,7 +366,7 @@ html.gb-on .deco{opacity:.28}.deco{transition:background .5s,opacity .5s}
 </section>
 
 <section class="sec" id="story">
-  <div class="sdeco" aria-hidden="true"><div class="bgart i-swl" style="left:-42px;top:3%;width:220px"></div><div class="bgart i-new" style="right:-12px;top:36%;width:230px"></div></div>
+  <div class="sdeco" aria-hidden="true"><div class="bgart i-swl" style="left:calc(var(--e) - 64px);top:3%;width:220px"></div><div class="bgart i-new" style="right:calc(var(--e) - 34px);top:36%;width:230px"></div></div>
   <div class="stack" id="stk"></div>
 </section>
 
@@ -632,6 +634,9 @@ new IntersectionObserver(es=>{gv=es[0].isIntersecting;garm()},{threshold:.25}).o
 document.addEventListener('visibilitychange',garm)}
 function fadeDeco(){const H=innerHeight;$$('.sdeco .bgart').forEach(e=>{const r=e.getBoundingClientRect(),c=r.top+r.height/2;e.style.opacity=Math.max(0,Math.min(1,(c-H*.1)/(H*.2))).toFixed(3)})}
 addEventListener('resize',fadeDeco);
+/* 장식 영역: 본문 칸 바깥으로 최대 64px, 화면 밖으로는 안 나가게 */
+function sizeDeco(){const e=$('#story'),d=$('.sdeco');if(!e||!d)return;d.style.setProperty('--e',Math.max(0,Math.min(64,(document.documentElement.clientWidth-e.offsetWidth)/2)).toFixed(1)+'px')}
+addEventListener('resize',sizeDeco);sizeDeco();
 function fit(){$$('.sk').forEach((e,i)=>{const t=e.offsetHeight>innerHeight-(ST+i*16)-24;e.style.position=t?'relative':'';e.style.top=t?'auto':''})}
 addEventListener('resize',fit);fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
 obs();onScroll();
